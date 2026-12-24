@@ -32,6 +32,11 @@ def load_users():
     return pd.read_pickle(C.PROCESSED_DIR / "users.pkl")
 
 
+@st.cache_data
+def get_sorted_user_ids(_users_index):
+    return sorted((str(u) for u in _users_index), key=str.lower)
+
+
 try:
     rec = load_model()
     users = load_users()
@@ -62,16 +67,19 @@ st.title("🎬 Letterboxd Movie Recommender")
 st.write("Content-based recommendations: enter a Letterboxd user ID and get **5 new movies** "
          "similar to the movies that user rated highly.")
 
+all_users = get_sorted_user_ids(rec._users)
 examples = ["deathproof", "superpulse", "lilfilm", "punchdrunklizzy", "ianamurray"]
-examples = [u for u in examples if rec.has_user(u)] or list(rec._users[:5])
+examples = [u for u in examples if rec.has_user(u)] or all_users[:5]
 
-c1, c2 = st.columns([3, 2])
-with c1:
-    user_id = st.text_input("User ID (Letterboxd username)", placeholder="e.g. deathproof").strip()
-with c2:
-    pick = st.selectbox("…or choose an example user", ["—"] + examples)
-if pick != "—" and not user_id:
-    user_id = pick
+selected_user = st.selectbox(
+    "User ID (Letterboxd username)",
+    options=all_users,
+    index=None,
+    placeholder="e.g. deathproof",
+    accept_new_options=True,
+    filter_mode="prefix",
+)
+user_id = (selected_user or "").strip()
 
 go = st.button("Recommend", type="primary")
 

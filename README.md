@@ -92,7 +92,7 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-Open http://localhost:8501, enter a username (e.g. `deathproof`) or pick an example, and press **Recommend**.
+Open http://localhost:8501, type to search or enter a username (e.g. `deathproof`), and press **Recommend**.
 
 ## Reproduce everything from the raw data
 
