@@ -84,8 +84,8 @@ The full write-up (IEEE conference format) is in [`docs/IEEE_report.pdf`](docs/I
 Requires **Python 3.11+**. The trained model is included, so the GUI runs without downloading the dataset.
 
 ```bash
-git clone https://github.com/orhancardak/letterboxd-movie-recommender-.git
-cd letterboxd-movie-recommender-
+git clone https://github.com/anlgr/letterboxd-movie-recommender.git
+cd letterboxd-movie-recommender
 python -m venv venv
 source venv/bin/activate          # Windows: venv\Scripts\activate
 pip install -r requirements.txt

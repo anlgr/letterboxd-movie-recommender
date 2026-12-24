@@ -93,6 +93,8 @@ if go:
     recs = rec.recommend(user_id, k=C.TOP_K)
 
     name = users.set_index("user_id")["display_name"].get(user_id, None)
+    if pd.isna(name) or not str(name).strip():
+        name = None
     n_rated = int(rec.rated[rec._users.get_loc(user_id)].sum())
     st.subheader(f"Top-5 recommendations for {name or user_id}" + (f" (@{user_id})" if name else ""))
     st.caption(f"{n_rated:,} rated movies in the catalog · ranked by content similarity")
