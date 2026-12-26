@@ -41,7 +41,7 @@ Test set: 7,283 users, 1.76 M held-out ratings. A movie counts as relevant if th
 | Content-based: TF-IDF only | 0.024 | 0.004 | 0.005 | 0.013 | 0.105 | 10.8 % | 0.16 |
 | Content-based: genres only | 0.020 | 0.001 | 0.002 | 0.010 | 0.090 | 24.6 % | 0.84 |
 | Content-based: TF-IDF + genres (first version) | 0.027 | 0.003 | 0.005 | 0.014 | 0.120 | 11.2 % | 0.24 |
-| **Content-based: 7 weighted columns (final model)** | **0.074** | **0.005** | **0.009** | **0.039** | **0.289** | **8.0 %** | **0.70** |
+| **Content-based: 7 weighted columns (final model)** | **0.074** | **0.005** | **0.009** | **0.039** | **0.288** | **8.0 %** | **0.70** |
 
 <p align="center"><img src="figures/fig4_results.png" width="430" alt="Results comparison"></p>
 
@@ -140,7 +140,7 @@ and was collected from public Letterboxd profiles, with movie metadata from TMDB
 
 ## 🇹🇷 Türkçe Özet
 
-**Letterboxd Film Öneri Sistemi**, Ankara Bilim Üniversitesi **SENG413 Veri Madenciliği** dersi için geliştirdiğim içerik tabanlı bir öneri sistemidir. Bir Letterboxd kullanıcı adı girildiğinde, kullanıcının yüksek puan verdiği filmlere en çok benzeyen **5 yeni filmi** önerir ve her önerinin hangi beğenilen filme dayandığını gösterir.
+**Letterboxd Film Öneri Sistemi**, Ankara Bilim Üniversitesi **SENG413 Veri Madenciliği** dersi için geliştirdiğimiz içerik tabanlı bir öneri sistemidir. Bir Letterboxd kullanıcı adı girildiğinde, kullanıcının yüksek puan verdiği filmlere en çok benzeyen **5 yeni filmi** önerir ve her önerinin hangi beğenilen filme dayandığını gösterir.
 
 - **Veri:** Kaggle'daki Letterboxd veri seti; 7.477 kullanıcının 285.504 film üzerine verdiği 11,08 milyon puan. Bozuk kayıtlar, eksik ve tekrar eden veriler temizlendi, birden fazla sayfada görünen 9.011 film kaydı birleştirildi; 15.420 filmlik bir katalog oluşturuldu.
 - **Yöntem:** Filmin 7 sütunu ayrı ayrı vektöre çevrildi: özet için TF-IDF (Porter stemmer ile) ve LSA (100 konu), tür, dil, ülke, on yıl, süre ve TMDB puanı için One-Hot kodlama. Her sütunun **ağırlığı** doğrulama verisiyle ayarlandı; benzerliğe en çok **tür** (%38) katkı veriyor, özet de %10 ile etkili. Kullanıcı profili puan ağırlıklı ortalama, benzerlik ölçüsü kosinüs benzerliği.
